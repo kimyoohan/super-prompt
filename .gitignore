@@ -1,0 +1,17 @@
+# Personal local environment layer (never commit)
+skills/super-prompt/references/user-env.md
+**/user-env.md
+
+# Secrets & env
+.env
+.env.*
+!.env.example
+.secrets/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+.vscode/
+.idea/
