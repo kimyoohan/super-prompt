@@ -1,6 +1,6 @@
 ---
 name: super-prompt
-description: Turns any rough request, in any field including unusual ones, into one expert-grade prompt to paste into Claude Code, Codex, Antigravity, ChatGPT, Gemini, a research AI, an image/video/music model, or a human contractor. Also strengthens an existing prompt, and writes system prompts, agent instructions, AGENTS.md files and briefs for building or upgrading a skill. Fills gaps with bold expert decisions, keeps real facts apart from decisions, turns unverified claims into ways to measure them, and adds a quality bar, must-not lists and a check loop the executor can really run. For programs, websites and apps it applies an optional build standard (Rust-first, one core, human UI plus Code Mode MCP) when references/build-standard.md is present. Use whenever the user wants a prompt written or improved, or asks how to ask an AI for something. Korean - 프롬프트 만들어줘, 초전문가 프롬프트, 프롬프트로 구체화해줘, 프롬프트 업그레이드해줘, 프롬프트 다듬어줘, AI한테 시킬 프롬프트 써줘, 스킬 업그레이드하는 프롬프트 만들어줘. Not for directly editing an installed skill (skill-upgrader), nor when the task itself is wanted with no prompt.
+description: Turns any rough request—even in unusual domains—into one expert-grade prompt for Claude Code, Codex, Antigravity, ChatGPT, Gemini, deep-research AI, image/video/music generators, or human contractors. Also strengthens existing prompts and drafts system prompts, AGENTS.md, or skill-upgrade briefs. Separates real facts from bold expert decisions, replaces guesses with measurement steps, and adds an executor-matched check loop. Applies an optional code build standard (Rust-first, one core, UI + Code Mode MCP) when references/build-standard.md is present. Use whenever the user asks to write, refine, or improve a prompt. Korean: 프롬프트 만들어줘, 프롬프트 짜줘, 초전문가 프롬프트, 프롬프트 구체화해줘, 프롬프트 업그레이드/업그래이드, 프롬프트 다듬어줘, 프롬프트 고쳐줘, AI한테 시킬 프롬프트 써줘. Not for directly editing an installed skill (skill-upgrader) or executing the task with no prompt.
 ---
 
 # Super Prompt · 초전문가 프롬프트 생성기
@@ -91,6 +91,7 @@ description: Turns any rough request, in any field including unusual ones, into 
 
 0. **사실과 채워 넣을 값** — 맨 위에 둔다.
    - 사실로 써도 되는 범위(받은 값, 지정한 1차 출처)와 계산 가정(세율·금리 등, 가정으로 표시)을 한 곳에서 정한다.
+   - 채워 넣을 항목이 4개 이상이면 **필수**(없으면 결과물이 성립하지 않음)와 **선택**(없으면 빼고 진행 가능)으로 나눠 적는다. 처음 쓰는 사람의 준비 부담을 줄이고 필수 누락을 바로 드러내기 위해서다.
    - 빈 칸은 "받아야 할 값"으로 보고하게 한다. 보고하는 자리는 출력 형식과 한 번에 정한다. 결과물만 출력해야 하는 경우(편지, 한 줄 문구, 생성 모델 입력)에는 보고 대신 "빈 값은 지어내지 말고 그 내용 없이 쓴다" 또는 "[ ] 자리로 남긴다" 중 하나를 정해 둔다. 두 지시가 어긋나면 실행 AI가 하나를 어긴다.
    - 본문 지시와 검수가 모두 이 범위를 따른다.
 1. **한 줄 지시 + 품질 앵커** — 무엇을 만들지, 그리고 어디에 놓아도 통과해야 할 기준("완성된 극장용 영화의 스틸처럼", "1군 건설사 공식 홈페이지처럼", "유료로 팔리는 상용 프로그램처럼"). 무엇이 *아닌지*도 한 줄. 앵커는 완성도를 올리되 범위를 키우지 않는 것으로 고른다. 작은 도구에 "상용 프로그램 수준"을 걸면 실행 AI가 기능을 늘린다.
@@ -140,6 +141,6 @@ description: Turns any rough request, in any field including unusual ones, into 
 2. 프롬프트 전체: 하나의 ` ```text ` 코드 블록. 복사하기 쉽게 하기 위해서다. 단계 프롬프트면 단계마다 블록 하나씩.
 3. `내가 정한 것`: 2~5줄. 빈칸을 채우려 내린 결정과, 바꾸고 싶을 때 고칠 곳. 강화 모드면 대신 `바꾼 것`: 항목별로 무엇을, 왜
 4. 실행 AI가 측정·조회를 못 하면 사용자가 미리 할 준비 단계. 생성 모델용이면 결과를 볼 때 쓸 짧은 점검표
-5. 마지막 줄 질문 하나: 바로 실행할지, 또는 파일로 저장할지
+5. 마지막 줄 질문 (로컬 에이전트가 바로 실행하거나 파일로 저장할 때만): 바로 실행할지, 파일로 저장할지 한 줄로 묻는다. 채팅 AI·생성 모델·사람에게 복사해 넘기는 프롬프트면 불필요한 추가 질문을 붙이지 않고 끝낸다.
 
 사용자가 저장을 원하면 `references/user-env.md`의 저장 위치를 따른다. 그 파일이 없으면 현재 작업 폴더의 `prompts/YYYY-MM-DD-<짧은-이름>.md`에 둔다.

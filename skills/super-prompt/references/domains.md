@@ -148,7 +148,7 @@
 
 **이렇게 되면 안 된다**: 장르만 적은 막연한 요청, 처음부터 끝까지 같은 에너지, 보컬이 필요 없는 곳에 보컬, 영상 길이와 안 맞는 구조, 저작권 있는 곡·가수 이름으로 모방 요구.
 
-**생성 모델용(Suno·ACE-Step 등)**: 영어 스타일 태그 나열(`genre, sub-genre, mood, tempo BPM, key instruments, vocal type, production style`) + 구조 태그(`[Intro] [Verse] [Chorus]`) + 가사는 별도 블록.
+**생성 모델용(Suno·ACE-Step 등)**: 영어 스타일 태그 나열(`genre, sub-genre, mood, tempo BPM, key instruments, vocal type, production style`) + 구조 태그(`[Intro] [Verse] [Chorus]`) + 가사는 별도 블록. Instrumental 토글·곡 길이처럼 도구 UI에서 직접 켜거나 고르는 설정값은 프롬프트 본문과 분리해 바깥 준비 안내에 한 줄로 적는다.
 
 **검수 방법**: 처음 10초, 전환 지점, 끝을 들어 보고 용도 영상에 얹어서 확인.
 
@@ -161,7 +161,7 @@
 
 **이렇게 되면 안 된다**: 과포화·과샤픈, 플라스틱 피부, 녹아내린 손·글자, 의미 없는 배경 디테일 과잉, 저작권 캐릭터·로고·실존 인물 모방, 실제 제품과 다른 모양.
 
-**생성 모델용**: 영어 본문, `subject → action → setting → composition/camera → lighting → style/medium → color → mood → aspect ratio` 순서의 자연어 문장 + (지원 시) 네거티브 프롬프트. 한국어 글자가 들어가야 하면 글자는 나중에 편집으로 넣으라고 안내.
+**생성 모델용**: 영어 본문, `subject → action → setting → composition/camera → lighting → style/medium → color → mood → aspect ratio` 순서의 자연어 문장 + (지원 시) 네거티브 프롬프트. 화면 비율(4:5·16:9 등)·해상도·시드처럼 도구 UI에서 별도로 고르는 옵션은 프롬프트 본문과 분리해 바깥 준비 안내에 한 줄로 적는다. 한국어 글자가 들어가야 하면 글자는 나중에 편집으로 넣으라고 안내.
 
 **검수 방법**: 원본 크기와 썸네일 크기 둘 다로 보기, 손·글자·로고 확대 확인, 같은 시리즈와 나란히 놓고 일관성 확인.
 
